@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Md. Al Sahariar, B.Pharm student at Manarat International University.">
+  <title>Md. Al Sahariar — Personal Portfolio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07111d;
+      --surface: #0d1b2a;
+      --surface-2: #112438;
+      --text: #edf4f8;
+      --muted: #a7b7c8;
+      --green: #34d399;
+      --green-deep: #0b6b50;
+      --blue: #78b7ff;
+      --border: rgba(169, 198, 222, .18);
+      --shadow: 0 20px 55px rgba(0, 0, 0, .22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 10% 0%, rgba(11, 107, 80, .23), transparent 34rem),
+        radial-gradient(ellipse at 100% 20%, rgba(18, 59, 93, .28), transparent 32rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(7, 17, 29, .86);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+    .nav-wrap {
+      width: min(1120px, calc(100% - 36px));
+      margin: auto;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { font-weight: 800; letter-spacing: .08em; font-size: .95rem; }
+    .brand span { color: var(--green); }
+    nav { display: flex; flex-wrap: wrap; gap: 7px 18px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .9rem; }
+    nav a:hover, nav a:focus { color: var(--green); }
+    .container { width: min(1120px, calc(100% - 36px)); margin: auto; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(260px, .75fr);
+      align-items: center;
+      gap: 48px;
+      padding: 84px 0 64px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--green);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size: .76rem;
+    }
+    .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--green); }
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.8rem);
+      line-height: 1.06;
+      letter-spacing: -.055em;
+      margin: 18px 0;
+    }
+    h1 span {
+      background: linear-gradient(100deg, var(--green), var(--blue));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p { max-width: 660px; color: var(--muted); font-size: 1.06rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 17px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); border-color: var(--green); }
+    .button.primary { color: #052017; background: var(--green); border-color: var(--green); }
+    .profile-card {
+      position: relative;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: linear-gradient(150deg, rgba(17, 36, 56, .96), rgba(10, 25, 39, .94));
+      box-shadow: var(--shadow);
+      text-align: center;
+      overflow: hidden;
+    }
+    .profile-card::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      top: -100px;
+      right: -65px;
+      border-radius: 50%;
+      background: rgba(52, 211, 153, .12);
+    }
+    .avatar {
+      position: relative;
+      display: block;
+      width: 148px;
+      height: 148px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      border: 3px solid var(--green);
+      background: var(--surface-2);
+      box-shadow: 0 0 0 8px rgba(52, 211, 153, .08);
+    }
+    .profile-card h2 { font-size: 1.35rem; margin: 0 0 4px; }
+    .profile-card p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: #c7f9e7;
+      font-size: .78rem;
+    }
+    .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .section { padding: 28px 0 52px; scroll-margin-top: 88px; }
+    .section-heading { margin-bottom: 22px; }
+    .section-heading .eyebrow { font-size: .72rem; }
+    .section-heading h2 { margin: 8px 0 0; font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: -.035em; }
+    .section-heading p { margin: 7px 0 0; color: var(--muted); max-width: 680px; }
+    .panel {
+      padding: 27px;
+      background: rgba(13, 27, 42, .82);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+    .about-text { color: #c4d0dc; margin: 0; font-size: 1.02rem; }
+    .education-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .info-card {
+      padding: 21px;
+      border: 1px solid var(--border);
+      background: linear-gradient(140deg, rgba(17, 36, 56, .8), rgba(13, 27, 42, .7));
+      border-radius: 16px;
+    }
+    .info-card .label { display: block; color: var(--green); font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 7px; }
+    .info-card p { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
+    .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .skill-card {
+      min-height: 116px;
+      padding: 20px 16px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: var(--surface);
+      display: flex;
+      align-items: flex-end;
+      font-weight: 700;
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 42px;
+      height: 3px;
+      background: var(--green);
+    }
+    .interest-list { display: flex; flex-wrap: wrap; gap: 11px; }
+    .interest {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #d9e5ef;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: .94rem;
+    }
+    .goal-panel {
+      border-color: rgba(52, 211, 153, .3);
+      background: linear-gradient(120deg, rgba(11, 107, 80, .19), rgba(18, 59, 93, .2));
+      font-size: 1.1rem;
+    }
+    .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .contact-item {
+      padding: 17px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      min-width: 0;
+    }
+    .contact-item small { display: block; color: var(--muted); margin-bottom: 4px; }
+    .contact-item a { color: #b9f6df; text-decoration: none; overflow-wrap: anywhere; }
+    .contact-item a:hover { text-decoration: underline; }
+    footer { margin-top: 24px; padding: 26px 18px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: .88rem; }
+    footer p { margin: 0; }
+    @media (max-width: 800px) {
+      .nav-wrap { align-items: flex-start; flex-direction: column; padding: 14px 0; gap: 10px; }
+      nav { gap: 8px 14px; }
+      .hero { grid-template-columns: 1fr; gap: 28px; padding: 54px 0 40px; }
+      .profile-card { max-width: 440px; width: 100%; margin: auto; }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .container, .nav-wrap { width: min(100% - 26px, 1120px); }
+      .hero { padding-top: 42px; }
+      .education-grid, .contact-grid { grid-template-columns: 1fr; }
+      .panel { padding: 20px; }
+      .profile-card { padding: 24px 18px; }
+      .cards { gap: 10px; }
+      .skill-card { min-height: 94px; padding: 15px 12px; font-size: .94rem; }
+      h1 { font-size: clamp(2.45rem, 13vw, 3.7rem); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="Go to home" style="text-decoration:none;">MD. AL <span>SAHARIAR</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#interests">Interests</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="hero" id="home">
+      <div>
+        <span class="eyebrow">Personal Portfolio</span>
+        <h1>Hello, I'm<br><span>Md. Al Sahariar</span></h1>
+        <p>B.Pharm Student at Manarat International University, Department of Pharmacy, Semester III.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#about">Explore My Portfolio</a>
+          <a class="button" href="#contact">Contact Me</a>
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-label="Profile card">
+        <!-- Replace profile-photo.jpg with your own photo file name. -->
+        <img class="avatar" src="1000084074.jpg" alt="Photo of Md. Al Sahariar">
+        <h2>Md. Al Sahariar</h2>
+        <p>B.Pharm Student</p>
+        <span class="status">Pharmacy · Semester III</span>
+      </aside>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-heading">
+        <span class="eyebrow">Introduction</span>
+        <h2>About Me</h2>
+      </div>
+      <div class="panel">
+        <p class="about-text">I am a dedicated B.Pharm student passionate about pharmaceutical sciences, research, and healthcare. My academic journey has developed my interest in drug formulation, pharmacology, and natural product development. I am also eager to explore opportunities in the pharmaceutical industry, hospital pharmacy, and research fields.</p>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="section-heading">
+        <span class="eyebrow">Academic Background</span>
+        <h2>Education</h2>
+      </div>
+      <div class="education-grid">
+        <article class="info-card"><span class="label">Degree</span><p>Bachelor of Pharmacy (B.Pharm)</p></article>
+        <article class="info-card"><span class="label">University</span><p>Manarat International University</p></article>
+        <article class="info-card"><span class="label">Department</span><p>Pharmacy</p></article>
+        <article class="info-card"><span class="label">Current Semester</span><p>Semester III</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-heading">
+        <span class="eyebrow">What I Bring</span>
+        <h2>Skills</h2>
+      </div>
+      <div class="cards">
+        <div class="skill-card">Communication</div>
+        <div class="skill-card">Presentation</div>
+        <div class="skill-card">Teamwork</div>
+        <div class="skill-card">Basic MS Office</div>
+      </div>
+    </section>
+
+    <section class="section" id="interests">
+      <div class="section-heading">
+        <span class="eyebrow">Beyond Academics</span>
+        <h2>Hobbies &amp; Interests</h2>
+      </div>
+      <div class="panel">
+        <div class="interest-list">
+          <span class="interest">Learning new things</span>
+          <span class="interest">Reading</span>
+          <span class="interest">Cricket</span>
+          <span class="interest">Exploring technology</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="goal">
+      <div class="section-heading">
+        <span class="eyebrow">Looking Ahead</span>
+        <h2>Future Goal</h2>
+      </div>
+      <div class="panel goal-panel">To gain knowledge and contribute to healthcare.</div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-heading">
+        <span class="eyebrow">Get in Touch</span>
+        <h2>Contact Information</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-item"><small>Email</small><a href="mailto:mdalsahariar15@gmail.com">mdalsahariar15@gmail.com</a></div>
+        <div class="contact-item"><small>Phone</small><a href="tel:01305503071">01305503071</a></div>
+        <div class="contact-item"><small>Location</small><span>Bangladesh</span></div>
+        <div class="contact-item"><small>LinkedIn</small><a href="https://www.linkedin.com/in/md-al-sahariar-safwan" target="_blank" rel="noopener noreferrer">View LinkedIn Profile</a></div>
+        <div class="contact-item"><small>PHARMIAR</small><a href="https://www.facebook.com/share/19dwUukkw9/" target="_blank" rel="noopener noreferrer">Visit PHARMIAR on Facebook</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Personal Portfolio · Md. Al Sahariar</p>
+  </footer>
+</body>
+</html>
